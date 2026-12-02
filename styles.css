@@ -5,20 +5,38 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  --ink: #393044;
-  --soft-ink: #665d72;
-  --chalk: rgba(244, 241, 229, 0.92);
-  --chalk-dim: rgba(244, 241, 229, 0.62);
-  --chalk-faint: rgba(244, 241, 229, 0.34);
-  --board-shadow: rgba(20, 19, 24, 0.16);
-  --paper: rgba(255, 250, 247, 0.58);
-  --paper-solid: #fffaf7;
-  --line: rgba(255, 255, 255, 0.34);
-  --blue: #8fb7d9;
-  --violet: #b5a4ca;
-  --gold: #decf9a;
-  --serif: "Noto Serif SC", serif;
-  --sans: "Inter", "Microsoft YaHei", sans-serif;
+  /* Study Desk Design System v2 · Gemini Clarity × Apple Fluidity */
+  --desk-bg: #f6f8fc;
+  --desk-paper: #ffffff;
+  --desk-fold: #eef3fb;
+  --desk-ink: #1a1d24;
+  --desk-muted: #5c667a;
+  --desk-line: #e1e7f2;
+  --desk-line-strong: #c5d2e8;
+  --desk-accent: #1b6ef3;
+  --desk-hover: #1557c0;
+  --desk-accent-soft: #e8f0fe;
+  --desk-accent-ink: #0b47a9;
+  --desk-gemini-bar: linear-gradient(90deg, #1b6ef3 0%, #4f46e5 55%, #7c3aed 100%);
+  --desk-shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 16px 38px -10px rgba(15, 23, 42, 0.12);
+  --desk-spring: cubic-bezier(0.22, 1.22, 0.36, 1);
+  --desk-spring-press: cubic-bezier(0.2, 1.35, 0.42, 1);
+  --desk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --ink: var(--desk-ink);
+  --soft-ink: var(--desk-muted);
+  --chalk: rgba(246, 248, 252, 0.94);
+  --chalk-dim: rgba(232, 238, 248, 0.70);
+  --chalk-faint: rgba(220, 228, 242, 0.42);
+  --board-shadow: rgba(15, 23, 42, 0.16);
+  --paper: rgba(255, 255, 255, 0.78);
+  --paper-solid: #ffffff;
+  --line: rgba(225, 231, 242, 0.75);
+  --blue: #1b6ef3;
+  --violet: #6d28d9;
+  --gold: #f59e0b;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
   --chalk-font: "Kalam", "Noto Serif SC", cursive;
 
   /* Blackboard dynamic vars (overridden by JS) */
@@ -1177,4 +1195,237 @@ input, select {
   .opening-title-cn { font-size: clamp(1.3rem, 7vw, 2.5rem); }
   .opening-subtitle { font-size: 0.9rem; margin: 20px 0 32px; }
   .opening-button { padding: 12px 36px; font-size: 0.95rem; }
+}
+
+
+/* ════════════════════════════════════════════════
+   Study Desk Design System v2 · Gemini × Apple Dynamic Layer
+   ════════════════════════════════════════════════ */
+
+.page.active {
+  animation: deskPageEnter 0.36s var(--desk-ease-out) both;
+}
+@keyframes deskPageEnter {
+  from { opacity: 0; transform: scale(0.994); }
+  to { opacity: 1; transform: none; }
+}
+
+.eyebrow { color: var(--desk-accent); letter-spacing: 0.15em; }
+
+/* Tactile Spring Buttons */
+.soft-command, .tiny-command, .chalk-choice, .mode-tab, .opening-button, #adv-toolbar button {
+  transition:
+    transform 0.24s var(--desk-spring-press),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+.soft-command:active:not(:disabled),
+.tiny-command:active:not(:disabled),
+.chalk-choice:active:not(:disabled),
+.mode-tab:active:not(:disabled),
+.opening-button:active:not(:disabled),
+#adv-toolbar button:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+.soft-command {
+  background: var(--desk-accent);
+  color: #ffffff;
+  border: 1px solid var(--desk-accent);
+  box-shadow: 0 4px 16px rgba(27, 110, 243, 0.25);
+}
+.soft-command:hover {
+  background: var(--desk-hover);
+  border-color: var(--desk-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.soft-command.secondary {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.soft-command.secondary:hover {
+  background: #ffffff;
+  border-color: var(--desk-line-strong);
+  color: var(--desk-accent-ink);
+}
+
+.tiny-command {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink);
+  font-weight: 550;
+}
+.tiny-command:hover {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-line-strong);
+  color: var(--desk-accent-ink);
+}
+
+/* Pre-class Settings Sheet & Cards */
+#page-settings::after {
+  background: radial-gradient(920px 460px at 85% 0%, rgba(27, 110, 243, 0.10), transparent 70%), rgba(246, 248, 252, 0.62);
+}
+.settings-sheet {
+  overflow: hidden;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(225, 231, 242, 0.92);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  box-shadow: 0 20px 56px -14px rgba(15, 23, 42, 0.16);
+}
+.settings-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--desk-gemini-bar);
+}
+.settings-sheet h2 {
+  font-family: var(--sans);
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+.character-card, .vocab-option {
+  background: rgba(246, 248, 252, 0.82);
+  border: 1px solid var(--desk-line);
+  border-radius: 16px;
+  transition:
+    transform 0.26s var(--desk-spring),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.2s ease;
+}
+.character-card:hover, .vocab-option:hover {
+  background: #ffffff;
+  border-color: var(--desk-line-strong);
+  transform: translateY(-2px);
+}
+.character-card:active, .vocab-option:active {
+  transform: scale(0.98);
+}
+.character-card.selected, .vocab-option.selected {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-accent);
+  box-shadow: 0 0 0 1px var(--desk-accent);
+}
+.character-avatar {
+  background: linear-gradient(135deg, #1b6ef3, #6d28d9);
+}
+input:not(.range-custom-input):not(#conv-input):not(#review-answer),
+select {
+  background: #ffffff;
+  border: 1px solid var(--desk-line-strong);
+  border-radius: 12px;
+  color: var(--desk-ink);
+}
+.check-line input { accent-color: var(--desk-accent); }
+
+/* 3D Flashcards with Spring Flip */
+.card-face {
+  border-radius: 20px;
+  border: 1px solid rgba(225, 231, 242, 0.9);
+  box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.22);
+  transition: transform 0.58s var(--desk-spring);
+}
+.card-front {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(238, 243, 251, 0.92));
+}
+.card-back {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(232, 240, 254, 0.92));
+}
+.card-word, .card-back-word { color: var(--desk-ink); }
+.card-phonetic, .card-example-cn-text { color: var(--desk-muted); }
+.card-tip-text { color: var(--desk-accent-ink); }
+
+/* ADV Dialogue Box & Top Status HUD */
+#dialogue-box {
+  color: var(--desk-ink);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 22px;
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: 0 18px 48px -10px rgba(15, 23, 42, 0.16);
+}
+.dialogue-name {
+  background: linear-gradient(135deg, #1b6ef3, #4f46e5);
+  box-shadow: 0 6px 16px rgba(27, 110, 243, 0.24);
+  font-family: var(--sans);
+  font-size: 0.88rem;
+}
+.dialogue-text { color: var(--desk-ink); }
+.dialogue-continue { color: var(--desk-accent); }
+
+.status-profile, .status-metrics {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: var(--desk-ink);
+  backdrop-filter: blur(16px) saturate(155%);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+.avatar { background: linear-gradient(135deg, #1b6ef3, #6d28d9); font-family: var(--sans); font-weight: 600; font-size: 0.75rem; }
+.exp-wrap { background: var(--desk-line); }
+.exp-wrap em { background: var(--desk-gemini-bar); transition: width 0.35s var(--desk-ease-out); }
+
+#adv-toolbar { opacity: 0.82; }
+#adv-toolbar button {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(225, 231, 242, 0.85);
+  color: var(--desk-ink);
+  backdrop-filter: blur(14px);
+}
+#adv-toolbar button:hover {
+  background: #ffffff;
+  border-color: var(--desk-accent);
+  color: var(--desk-accent-ink);
+  box-shadow: 0 4px 14px rgba(27, 110, 243, 0.16);
+}
+
+/* Modals & Save Slots */
+.modal-overlay {
+  background: rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(10px);
+}
+.modal-content {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--desk-line);
+  border-radius: 24px;
+  box-shadow: 0 24px 64px -12px rgba(15, 23, 42, 0.22);
+  animation: modalSpringIn 0.3s var(--desk-spring) both;
+}
+@keyframes modalSpringIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.modal-header h3 { font-family: var(--sans); font-weight: 680; letter-spacing: -0.015em; }
+.save-slot-item {
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+  border-radius: 14px;
+}
+.save-slot-item:hover {
+  background: var(--desk-accent-soft);
+  border-color: var(--desk-line-strong);
+}
+.save-slot-actions button {
+  background: #ffffff;
+  border: 1px solid var(--desk-line);
+  color: var(--desk-accent-ink);
+}
+.ai-provider-details {
+  background: var(--desk-fold);
+  border: 1px solid var(--desk-line);
+  border-radius: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page.active, .modal-content, .character-sprite { animation: none !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
